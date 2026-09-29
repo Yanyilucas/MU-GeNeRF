@@ -1,0 +1,105 @@
+# ==========================
+debug: False
+project_name: "MuGeNeRF" 
+exp_name: "exp name"
+# ==========================
+seed: 42
+num_gpus: 1
+output_dir: "./output/MuGeNeRF-Reimagined/"
+resume_ckpt:
+load_weights_ckpt:
+num_sanity_val_steps: 1
+max_epochs: 32
+# ==========================
+model:
+  var_dim: 3
+  mean_dim: 3
+  feat_dim: 128
+  dino_dim: 384
+  hidden_dim: 256
+  source_variance_init: 0.05
+  target_variance_init: 0.05
+
+# ==========================
+loss:
+  var_type: "both" #['tar','src','both']
+  base_func: "mse" # [mse, cos]
+  components: ['base','dssim','base_nll','dssim_nll'] # 'nll' & 'dssim' & 'base'
+  weights:
+    base      : 0.0
+    dssim     : 0.0
+    base_nll  : 0.8
+    dssim_nll : 0.2
+
+# ==========================
+nerf:
+  N_samples:    128
+  N_importance: 64
+  N_emb_xyz:    10
+  N_emb_dir:    4
+  D:            8
+  W:            256
+  skip:         [4]
+  perturb:      1.
+
+
+# ==========================
+raytrans:
+  detach_feat     : True
+  render_type     : "radiance" # loss(GT,x) x in [radiance, render_mean]
+  PE_d_hid: 8
+
+# ==========================
+dataset:
+  sampling_weights:
+    df3dv: 5
+    onthego: 1
+    robustnerf: 0
+  picH: 360
+  picW: 640
+  feat_scale: 4
+  num_src: 4
+  num_src_test: 8
+  num_src_test_in_trainset: 4
+  train_samples_per_epoch: 6000
+# ==========================
+val:
+  batch_size: 1
+  num_workers: 4
+  chunk_size: 2048
+  log_interval: 1
+  disp:
+    all_targets: False #wether to disp all targets in a scene
+    scene_counts:
+      df3dv: 3
+      onthego: 3
+      robustnerf: 2
+    eval_train: False
+    local_save_dir:
+    train_samples_per_dataset: 1
+  ckpt:
+    every_n_epochs: 4
+    save_top_k: 3
+    save_last: True
+    monitor: 'psnr' #['psnr', 'lpips', 'ssim']
+    mode:    'max' #['min', 'max']
+
+# ==========================
+train:
+  batch_size: 2
+  gradient_accumulation_steps: 2
+  chunk_size: 1024
+  num_workers: 2
+
+# ==========================
+optimizer:
+  type: 'adam'
+  lr: 1e-4 # this is a base lr, the actual lr for different modules may be different
+  groups:
+    src_branch:
+      lr: 1e-4
+    tar_branch:
+      lr: 1e-4
+  scheduler:
+    type: 'ExponentialLR'
+    lr_end: 1e-6

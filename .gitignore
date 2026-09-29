@@ -1,0 +1,16 @@
+
+.vscode/
+*.ipynb
+logs/
+ckpts/
+results/
+wandb/
+lightning_logs/
+tmp/
+outputs/
+demo/
+*.ply
+*.vol
+.env
+output
+__pycache__

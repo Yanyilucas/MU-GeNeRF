@@ -1,0 +1,11 @@
+dataset:
+  df3dv:
+    roots:
+      train: /path/to/DF3DV-1K/DF3DV-1K-Star
+      val: /path/to/DF3DV-1K/DF3DV-41
+      test: /path/to/DF3DV-1K/DF3DV-41
+    feature_root: dino_feature
+    scene_splits:
+      train: [all]
+      val: [all]
+      test: [all]

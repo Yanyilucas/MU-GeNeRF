@@ -1,0 +1,9 @@
+dataset:
+  robustnerf:
+    root: /path/to/robustnerf
+    feature_root: dino_feature
+    far: 5.0
+    scene_splits:
+      train: []
+      val: [crab1, crab2, yoda, statue, android]
+      test: [crab1, crab2, yoda,statue, android]

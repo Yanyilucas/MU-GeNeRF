@@ -1,0 +1,9 @@
+dataset:
+  onthego:
+    root: /path/to/on-the-go
+    feature_root: dino_feature
+    far: 5.0
+    scene_splits:
+      train: [arcdetriomphe, drone, fountain, mountain, statue, train_station, tree]
+      val: [fountain, train, patio, patio_high, corner, spot]
+      test: [train, patio, patio_high, corner, spot]

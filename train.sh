@@ -1,0 +1,1 @@
+python scripts/run.py --mode train --opts exp_name "MU-GeNeRF_train"
